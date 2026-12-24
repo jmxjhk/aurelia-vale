@@ -4,10 +4,6 @@
 [![rank](https://make.fun/badge/best-open-world-game-20261224-0000/jmxjhk/aurelia-vale/rank.svg)](https://make.fun/c/best-open-world-game-20261224-0000)
 [![reward](https://make.fun/badge/best-open-world-game-20261224-0000/jmxjhk/aurelia-vale/reward.svg)](https://make.fun/c/best-open-world-game-20261224-0000)
 
-> Before submitting, replace `jmxjhk/aurelia-vale` in the two badge URLs above with your
-> GitHub owner and repository name. The make.fun checks require the live badges
-> with no template placeholders left.
-
 The Dawn Beacon has gone dark, and shadows creep from the ember ruins. Roam
 five living lands — meadow, pinewood, mirror lake, sun-baked desert and the
 frozen north — aid its people, and relight the flame.
