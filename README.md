@@ -8,9 +8,11 @@ The Dawn Beacon has gone dark, and shadows creep from the ember ruins. Roam
 five living lands — meadow, pinewood, mirror lake, sun-baked desert and the
 frozen north — aid its people, and relight the flame.
 
-A complete 2D open-world adventure in a single static HTML file. No build
-step, no network requests, no external assets: open `game/index.html` in a
-desktop browser and play.
+A complete 2D open-world adventure in plain static files. No build step,
+no network requests, no external assets: open `game/index.html` in a
+desktop browser and play. The source is split by job under `game/js/`
+(world layout, quests & combat, rendering, HUD & minimap, horse mount &
+world map, input & flow) with styles in `game/css/`.
 
 ## The world
 
@@ -25,6 +27,8 @@ desktop browser and play.
   levels, gold and potions.
 - A living day/night cycle with stars, moon, lamps and fireflies; rain, snow
   and sandstorm weather; a circular minimap with a quest guide arrow.
+- Ride Bramble the horse (F) at nearly twice walking speed, and open the
+  full world map (Tab) with roads, named landmarks and a golden quest route.
 - Synthesized sound effects and music, generated in code — no audio files.
 
 ## Controls
@@ -37,6 +41,8 @@ desktop browser and play.
 | Shift | Dash |
 | Q | Drink potion |
 | Esc | Quest journal & pause |
+| F | Ride / dismount Bramble the horse |
+| Tab | World map & quest route |
 | M | Mute |
 
 Touch controls (virtual joystick and buttons) appear on mobile.
