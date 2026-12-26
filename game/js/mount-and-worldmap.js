@@ -4,11 +4,19 @@ var LANDMARKS=[
   {x:VILLAGE.x,y:2150,name:'Eldergrove Village',icon:'⌂'},
   {x:1450,y:1985,name:'Dawn Beacon',icon:'✦'},
   {x:900,y:1100,name:'Pinewood',icon:'♣'},
+  {x:980,y:1760,name:"Bram's Lodge",icon:'⚒'},
+  {x:560,y:1180,name:'Thornwood Hollow',icon:'♠'},
+  {x:700,y:3000,name:'Windmill Meadow',icon:'✿'},
+  {x:2240,y:1540,name:'Lake Pier',icon:'⚓'},
   {x:LAKE.x,y:LAKE.y,name:'Mirror Lake',icon:'≈'},
-  {x:1800,y:520,name:'Frozen North',icon:'❄'},
+  {x:3130,y:1520,name:'Sunken Shrine',icon:'☾'},
+  {x:1720,y:560,name:'Frostgate Hamlet',icon:'❄'},
+  {x:1180,y:640,name:'Glacier Watch',icon:'▲'},
+  {x:2720,y:2960,name:'Oasis of Palms',icon:'♧'},
   {x:DESERT.x,y:DESERT.y,name:'Sunbaked Desert',icon:'☀'},
   {x:RUINS.x,y:RUINS.y,name:'Ember Ruins',icon:'♜'}
 ];
+var FAST_TRAVEL_COST=10;
 function toggleMount(){
   if(mode!=='play'&&mode!=='won')return;
   var p=G.player;
@@ -115,8 +123,24 @@ function drawWorldMap(){
     g.fillStyle='#fff8e6'; g.fillText(L.name,L.x*k,L.y*k-17);
     g.shadowBlur=0;
   });
+  /* region names, faint and wide, under the landmark labels */
+  g.font='bold 21px Georgia,serif'; g.fillStyle='rgba(255,248,230,0.34)';
+  [['ELDERGROVE MEADOWS',1450,2820],['THE PINEWOOD',700,1450],['FROZEN NORTH',1750,300],
+   ['SUNBAKED DESERT',3050,3380],['EMBER RUINS',3060,380]].forEach(function(r){ g.fillText(r[0],r[1]*k,r[2]*k); });
+  /* unopened chests: small gold squares */
+  G.chests.forEach(function(ch){ if(!ch.opened){ g.fillStyle='#ffd97a'; g.strokeStyle='#7d521c'; g.lineWidth=1;
+    g.fillRect(ch.x*k-4,ch.y*k-4,8,8); g.strokeRect(ch.x*k-4,ch.y*k-4,8,8); } });
+  /* legend */
+  g.textAlign='left'; g.fillStyle='rgba(10,18,28,0.82)';
+  g.fillRect(14,S-104,238,90); g.strokeStyle='rgba(232,197,120,0.7)'; g.lineWidth=1.4; g.strokeRect(14,S-104,238,90);
+  g.font='13px Georgia,serif'; g.fillStyle='#fff8e6';
+  g.fillText('!  quest objective     ◆  realm crystal',26,S-78);
+  g.fillText('■  treasure chest      🐴  Bramble',26,S-54);
+  g.fillText('Click a landmark: fast travel ('+FAST_TRAVEL_COST+' gold)',26,S-30);
+  g.textAlign='center';
   /* crystals + horse */
-  G.crystals.forEach(function(cr){ if(!cr.taken){ g.fillStyle='#8fe3ff'; g.beginPath(); g.arc(cr.x*k,cr.y*k,3.4,0,Math.PI*2); g.fill(); } });
+  G.crystals.forEach(function(cr){ if(!cr.taken){ g.fillStyle='#8fe3ff'; g.save(); g.translate(cr.x*k,cr.y*k); g.rotate(Math.PI/4);
+    g.fillRect(-3.4,-3.4,6.8,6.8); g.restore(); } });
   g.font='15px Georgia,serif'; g.fillText('🐴',HORSE.x*k,HORSE.y*k+5);
   /* player arrow */
   g.save(); g.translate(p.x*k,p.y*k); g.rotate(p.angle);
@@ -130,6 +154,30 @@ function drawWorldMap(){
 function toggleWorldMap(force){
   worldMapOpen = force!==undefined?force:!worldMapOpen;
   var el=document.getElementById('worldMapScreen');
-  if(worldMapOpen){ drawWorldMap(); el.classList.remove('hidden'); }
+  if(worldMapOpen){ drawWorldMap(); el.classList.remove('hidden'); bindMapTravel(); }
   else el.classList.add('hidden');
+}
+/* click a landmark on the world map to fast-travel there with Bramble */
+var mapTravelBound=false;
+function bindMapTravel(){
+  if(mapTravelBound)return; mapTravelBound=true;
+  var c=document.getElementById('worldMapCanvas'); if(!c)return;
+  c.style.cursor='pointer';
+  c.addEventListener('click',function(ev){
+    if(!worldMapOpen||!G)return;
+    var r=c.getBoundingClientRect();
+    var wx=(ev.clientX-r.left)/r.width*WORLD, wy=(ev.clientY-r.top)/r.height*WORLD;
+    var best=null,bd=1e9;
+    LANDMARKS.forEach(function(L){ var d=dist(wx,wy,L.x,L.y); if(d<bd){bd=d;best=L;} });
+    if(!best||bd>260)return;
+    var p=G.player;
+    if(dist(p.x,p.y,best.x,best.y)<160){ toast('You are already at <b>'+best.name+'</b>'); return; }
+    if(p.gold<FAST_TRAVEL_COST){ toast('Fast travel costs <b>'+FAST_TRAVEL_COST+' gold</b> — open chests or defeat foes first'); return; }
+    p.gold-=FAST_TRAVEL_COST;
+    p.x=best.x; p.y=best.y+70; p.vx=0; p.vy=0;
+    HORSE.x=p.x+56; HORSE.y=p.y+18; HORSE.mounted=false;
+    cam.x=p.x; cam.y=p.y;
+    toggleWorldMap(false); updateHUD(); sfx.quest();
+    toast('Fast travel to <b>'+best.name+'</b> (-'+FAST_TRAVEL_COST+' gold) — Bramble came with you');
+  });
 }

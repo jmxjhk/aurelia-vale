@@ -28,7 +28,13 @@ world map, input & flow) with styles in `game/css/`.
 - A living day/night cycle with stars, moon, lamps and fireflies; rain, snow
   and sandstorm weather; a circular minimap with a quest guide arrow.
 - Ride Bramble the horse (F) at nearly twice walking speed, and open the
-  full world map (Tab) with roads, named landmarks and a golden quest route.
+  full world map (Tab): 14 named landmarks (Eldergrove Village, Dawn Beacon,
+  Bram's Lodge, Thornwood Hollow, Windmill Meadow, Lake Pier, Mirror Lake,
+  Sunken Shrine, Frostgate Hamlet, Glacier Watch, Oasis of Palms, the
+  Sunbaked Desert, the Ember Ruins and the Pinewood), roads, region names,
+  unopened-chest and crystal markers, a legend, and a golden dashed quest
+  route. Click any landmark on the map to fast-travel there with Bramble
+  for 10 gold.
 - Synthesized sound effects and music, generated in code — no audio files.
 
 ## Controls
